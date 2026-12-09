@@ -1,4 +1,4 @@
-# Doubao Daily Check-in Auto
+# Doubao Work Daily Check-in Auto
 
 [简体中文](README.md)
 
@@ -6,9 +6,9 @@ A small automation tool that does **only the daily check-in**: it uses a headles
 
 ## 📝 Description
 
-`doubao-daily-checkin` automates the repetitive "open client → find entry → click check-in → confirm credit" flow for individual users who claim Doubao's daily quota. Safety is the primary design goal: the scope is strictly limited to the daily check-in (no quests, invites, or milestone rewards); read-only deduplication plus a pending ledger guarantee never clicking twice in one day; the login session lives only in a local gitignored profile, with cookies, tokens, and phone numbers redacted from logs. Technically it uses a headless-browser-first, Windows-UI-fallback dual-channel architecture and emits structured JSON results, making it easy to wire into a daily scheduled task and summarize as a short report.
+`doubao-daily-checkin` automates the repetitive "open client → find entry → click check-in → confirm credit" flow for individual users who claim Doubao Work's daily quota. Safety is the primary design goal: the scope is strictly limited to the daily check-in (no quests, invites, or milestone rewards); read-only deduplication plus a pending ledger guarantee never clicking twice in one day; the login session lives only in a local gitignored profile, with cookies, tokens, and phone numbers redacted from logs. Technically it uses a headless-browser-first, Windows-UI-fallback dual-channel architecture and emits structured JSON results, making it easy to wire into a daily scheduled task and summarize as a short report.
 
-> Unofficial project, not affiliated with Doubao/ByteDance. Check the platform terms yourself; UI changes may break the script.
+> Unofficial project, not affiliated with Doubao Work/ByteDance. Check the platform terms yourself; UI changes may break the script.
 
 ## ✨ Features
 
@@ -70,7 +70,7 @@ python scripts/doubao_checkin_web.py login
 
 A visible browser opens; **you** complete the QR/phone login. The script only detects whether session cookies exist — it never reads or prints their values. The session is stored in `.signin_profile_v3/` (gitignored).
 
-To import from an already logged-in Doubao desktop client (if its cookie encryption is supported):
+To import from an already logged-in Doubao Work desktop client (if its cookie encryption is supported):
 
 ```bash
 python scripts/doubao_checkin_web.py import-client-cookies
@@ -107,7 +107,6 @@ Create a daily agent task, e.g. 08:50 (Asia/Shanghai): run `python scripts/douba
 | `DOUBAO_CLIENT_EXE` | Doubao Work client path | common install path |
 | `DOUBAO_AUTOSTART` | set `0` to disable client autostart | `1` |
 | `DOUBAO_SAH_CLI` | Screen Automation Helper CLI path | common path under `%LOCALAPPDATA%` |
-| `DOUBAO_ACCOUNT_HINT` | account nickname fragment for screen-channel entry lookup (optional) | empty |
 
 ## 📊 Status values
 
@@ -123,7 +122,7 @@ Create a daily agent task, e.g. 08:50 (Asia/Shanghai): run `python scripts/douba
 
 ## 🔐 Security & privacy
 
-- **Never commit the session**: `.signin_profile_v3/` contains session cookies, equivalent to account credentials. It is gitignored. If you suspect exposure, sign out of Doubao immediately to invalidate the session.
+- **Never commit the session**: `.signin_profile_v3/` contains session cookies, equivalent to account credentials. It is gitignored. If you suspect exposure, sign out of Doubao Work immediately to invalidate the session.
 - **No stored credentials**: username/password and verification codes are entered by you in the browser. The script neither reads nor logs them.
 - **No authorization clicks**: Windows Security / UAC dialogs result in `blocked` — they are never clicked by the script.
 - **No private endpoints**: only visible page buttons are used, avoiding ambiguous receipts from private check-in APIs.
@@ -131,7 +130,7 @@ Create a daily agent task, e.g. 08:50 (Asia/Shanghai): run `python scripts/douba
 
 ## ⚠️ Disclaimer
 
-For personal learning and automation practice only. Not an official Doubao product and no quota or reward is guaranteed. By using it you accept the risks around account security, platform changes, and automation itself.
+For personal learning and automation practice only. Not an official Doubao Work product and no quota or reward is guaranteed. By using it you accept the risks around account security, platform changes, and automation itself.
 
 ## 📄 License
 
