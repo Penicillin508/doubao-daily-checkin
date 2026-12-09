@@ -31,7 +31,7 @@ run ── headless ───────┼─ Not signed + click allowed → c
 ```
 
 1. **Session**: a one-time QR login (or cookie import) creates a Playwright persistent profile. Headless then opens `https://www.doubao.com/pc/agent-explore` with that local session.
-2. **Dedup**: page text is scanned for "already checked in / claimed today / come back tomorrow". The UI channel also template-matches a checkmark using `assets/signed_check.png`.
+2. **Dedup**: page text is scanned for "already checked in / claimed today / come back tomorrow". The UI channel additionally template-matches a checkmark when `assets/signed_check.png` is provided (optional, see below); if the file is absent it is skipped and text-based dedup still applies.
 3. **Click & verify**: only "Sign in now / Check in" buttons are matched, clicked once, then verified at 0/2/4/6 seconds. Ambiguous results become `clicked_unconfirmed` for a later read-only check.
 4. **Fallback**: when headless is unavailable, it checks for a locked desktop and Windows security dialogs, locates the client window by process name, and uses the credit panel or main-card entry — still clicking only the check-in button.
 5. **Logging**: results are printed as a single JSON line and written to `logs/`. `safe()` redacts cookie/token/JWT/phone-shaped content.
@@ -44,10 +44,10 @@ doubao-daily-checkin/
 ├── scripts/
 │   ├── doubao_checkin.py        # main entry: headless first + screen fallback
 │   └── doubao_checkin_web.py    # headless channel: login, query, check-in
-├── assets/
-│   └── signed_check.png         # checkmark template for UI fallback (no personal data)
 └── .gitignore                   # excludes session profile, logs, caches
 ```
+
+> Optional `assets/signed_check.png`: used only by the screen-fallback channel to template-match the "already checked in" checkmark. This binary is not included in the repo; when the file is missing, the script skips template matching and falls back to text-based dedup — the headless main channel is unaffected. To enable it, crop a grey checkmark icon from the UI into that path yourself (contains no personal data).
 
 ## 🚀 Usage
 
@@ -107,6 +107,7 @@ Create a daily agent task, e.g. 08:50 (Asia/Shanghai): run `python scripts/douba
 | `DOUBAO_CLIENT_EXE` | Doubao Work client path | common install path |
 | `DOUBAO_AUTOSTART` | set `0` to disable client autostart | `1` |
 | `DOUBAO_SAH_CLI` | Screen Automation Helper CLI path | common path under `%LOCALAPPDATA%` |
+| `DOUBAO_ACCOUNT_HINT` | account nickname fragment for screen-channel entry lookup (optional) | empty |
 
 ## 📊 Status values
 
