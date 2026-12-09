@@ -31,7 +31,7 @@ run ── headless 通道 ──┼─ 未签到 + 允许点击 → 点一次�
 ```
 
 1. **登录态**：一次性扫码（或由本机客户端导入 Cookie）生成一个 Playwright 持久化 profile。此后 headless 打开 `https://www.doubao.com/pc/agent-explore`，复用本地会话。
-2. **判重**：读取页面文本，命中「已签到 / 今日已领 / 明日再来」或「有签到卡片但没有签到按钮」即判定今日已签；屏幕通道还会用 `assets/signed_check.png` 模板匹配勾选标记。
+2. **判重**：读取页面文本，命中「已签到 / 今日已领 / 明日再来」或「有签到卡片但没有签到按钮」即判定今日已签；屏幕通道在提供 `assets/signed_check.png`（可自选，见下）时还会用模板匹配勾选标记，文件缺失时自动跳过、仍以文案判重。
 3. **点击与回读**：只匹配「立即签到 / 去签到」按钮，点击一次后在 0、2、4、6 秒回读成功文案或按钮消失；模糊结果记为 `clicked_unconfirmed`，留给下次只读确认。
 4. **兜底**：headless 不可用时检查锁屏与 Windows 安全弹窗，按进程名定位客户端窗口，再走额度面板或主界面签到卡片，同样只点签到行按钮。
 5. **记录**：结果输出为单行 JSON，同时写入 `logs/`；`safe()` 会对 Cookie、Token、JWT、手机号等形态内容做脱敏。
@@ -44,10 +44,10 @@ doubao-daily-checkin/
 ├── scripts/
 │   ├── doubao_checkin.py        # 主入口：headless 优先 + 屏幕兜底
 │   └── doubao_checkin_web.py    # headless 通道：登录态、查询、签到
-├── assets/
-│   └── signed_check.png         # 屏幕通道用的勾选标记模板（无个人信息）
 └── .gitignore                   # 排除登录态 profile、日志、缓存
 ```
+
+> 可选的 `assets/signed_check.png`：仅屏幕兜底通道用于模板匹配「已签到」勾选标记。仓库不含此二进制文件；代码检测到文件缺失时会自动跳过模板匹配，改用文案判重，不影响 headless 主通道。如需启用，自行从客户端界面裁剪一个灰色对勾图标放到该路径即可（不含任何个人信息）。
 
 ## 🚀 使用方法
 
@@ -107,6 +107,7 @@ python scripts/doubao_checkin.py doctor             # 环境自检
 | `DOUBAO_CLIENT_EXE` | 豆包工作客户端路径 | 常见安装路径 |
 | `DOUBAO_AUTOSTART` | 设为 `0` 禁止自动启动客户端 | `1` |
 | `DOUBAO_SAH_CLI` | 屏幕自动化小助手 CLI 路径 | `%LOCALAPPDATA%` 下常见路径 |
+| `DOUBAO_ACCOUNT_HINT` | 账号昵称片段（屏幕通道定位账号入口用，可选） | 空 |
 
 ## 📊 结果状态
 
