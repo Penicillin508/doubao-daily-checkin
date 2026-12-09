@@ -133,4 +133,8 @@ Create a daily agent task, e.g. 08:50 (Asia/Shanghai): run `python scripts/douba
 
 For personal learning and automation practice only. Not an official Doubao product and no quota or reward is guaranteed. By using it you accept the risks around account security, platform changes, and automation itself.
 
+## 📄 License
+
+Released under the [MIT License](LICENSE), Copyright (c) 2026 Penicillin508. You may freely use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, provided the copyright and permission notices are retained. The software is provided "AS IS", without warranty of any kind. See [LICENSE](LICENSE) for details.
+
 [中文文档](README.md)
