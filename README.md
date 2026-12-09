@@ -1,4 +1,4 @@
-# 豆包每日自动签到（Doubao Daily Check-in）
+# 豆包工作每日自动签到（Doubao Work Daily Check-in）
 
 [English](README_EN.md)
 
@@ -6,9 +6,9 @@
 
 ## 📝 项目描述（Description）
 
-`doubao-daily-checkin` 面向需要每天领取豆包额度的个人用户，把「打开客户端 → 找到签到入口 → 点击签到 → 确认到账」这一重复流程自动化。它以**安全边界**为第一设计目标：范围严格限定在每日签到，不触碰任务、邀请或里程碑奖励；只读判重与待确认台账确保同一天绝不重复点击；登录态只保存在本机 profile 并已被 `.gitignore` 排除，Cookie、Token 与手机号在日志中统一脱敏。技术上采用 headless 浏览器优先、Windows 屏幕自动化兜底的双通道架构，输出结构化 JSON 结果，便于接入每日定时任务并汇总为一条中文播报。
+`doubao-daily-checkin` 面向需要每天领取豆包工作额度的个人用户，把「打开客户端 → 找到签到入口 → 点击签到 → 确认到账」这一重复流程自动化。它以**安全边界**为第一设计目标：范围严格限定在每日签到，不触碰任务、邀请或里程碑奖励；只读判重与待确认台账确保同一天绝不重复点击；登录态只保存在本机 profile 并已被 `.gitignore` 排除，Cookie、Token 与手机号在日志中统一脱敏。技术上采用 headless 浏览器优先、Windows 屏幕自动化兜底的双通道架构，输出结构化 JSON 结果，便于接入每日定时任务并汇总为一条中文播报。
 
-> 非官方项目，与豆包/字节跳动无关。请自行评估是否符合平台使用条款；页面改版可能导致失效。
+> 非官方项目，与豆包工作/字节跳动无关。请自行评估是否符合平台使用条款；页面改版可能导致失效。
 
 ## ✨ 特性
 
@@ -70,7 +70,7 @@ python scripts/doubao_checkin_web.py login
 
 会打开一个可见浏览器窗口，请**你自己**扫码或登录。脚本只检测会话 Cookie 是否出现，不读取或打印 Cookie 值。登录态保存在项目目录下的 `.signin_profile_v3/`（已被 `.gitignore` 排除）。
 
-如果希望从已登录的豆包客户端导入（取决于客户端 Cookie 加密格式是否支持）：
+如果希望从已登录的豆包工作客户端导入（取决于客户端 Cookie 加密格式是否支持）：
 
 ```bash
 python scripts/doubao_checkin_web.py import-client-cookies
@@ -107,7 +107,6 @@ python scripts/doubao_checkin.py doctor             # 环境自检
 | `DOUBAO_CLIENT_EXE` | 豆包工作客户端路径 | 常见安装路径 |
 | `DOUBAO_AUTOSTART` | 设为 `0` 禁止自动启动客户端 | `1` |
 | `DOUBAO_SAH_CLI` | 屏幕自动化小助手 CLI 路径 | `%LOCALAPPDATA%` 下常见路径 |
-| `DOUBAO_ACCOUNT_HINT` | 账号昵称片段（屏幕通道定位账号入口用，可选） | 空 |
 
 ## 📊 结果状态
 
@@ -123,7 +122,7 @@ python scripts/doubao_checkin.py doctor             # 环境自检
 
 ## 🔐 安全与隐私
 
-- **绝不提交登录态**：`.signin_profile_v3/` 含会话 Cookie，等同于账号凭据，已由 `.gitignore` 排除；如怀疑泄露，请立即在豆包中退出登录使会话失效。
+- **绝不提交登录态**：`.signin_profile_v3/` 含会话 Cookie，等同于账号凭据，已由 `.gitignore` 排除；如怀疑泄露，请立即在豆包工作中退出登录使会话失效。
 - **不保存凭据**：账号密码、验证码一律由用户本人在浏览器中操作；脚本不读取、不写日志、不输出到结果 JSON。
 - **不代点授权**：遇到 Windows 安全中心 / UAC 弹窗直接报 `blocked`，不代用户点击。
 - **不调用私有签到接口**：只操作页面上可见的签到按钮，避免模糊回执吃掉当天额度。
@@ -131,6 +130,10 @@ python scripts/doubao_checkin.py doctor             # 环境自检
 
 ## ⚠️ 免责声明
 
-本项目仅供个人学习与自动化实践，非豆包官方产品，不提供任何额度或奖励承诺。使用即表示你已了解并自行承担账号安全、平台规则变化及自动化操作带来的风险。
+本项目仅供个人学习与自动化实践，非豆包工作官方产品，不提供任何额度或奖励承诺。使用即表示你已了解并自行承担账号安全、平台规则变化及自动化操作带来的风险。
+
+## 📄 许可证
+
+本项目采用 [MIT License](LICENSE) 开源，Copyright (c) 2026 Penicillin508。你可以自由使用、复制、修改、合并、发布、分发、再许可和/或销售本软件，前提是保留版权声明与许可声明；软件按「原样」提供，不作任何明示或暗示的担保。详见 [LICENSE](LICENSE)。
 
 [English documentation](README_EN.md)
